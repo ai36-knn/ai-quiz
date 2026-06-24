@@ -1,0 +1,16 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
+  --animate-wiggle: wiggle 0.3s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+}
+
+* {
+  font-family: 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
+}
