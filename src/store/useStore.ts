@@ -1,5 +1,5 @@
 ﻿import { create } from 'zustand';
-import type { Question, QuizSet, Submission, LeaderboardEntry, QuizResult } from '../types';
+import type { Question, QuizSet, Submission, QuizResult } from '../types';
 
 interface ParticipantSession {
   nickname: string;

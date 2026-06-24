@@ -51,7 +51,14 @@ export default function QuizPlayPage() {
     questionStartTime.current = Date.now();
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
-      setTimeLeft((t) => { if (t <= 1) { if (timerRef.current) clearInterval(timerRef.current); return 0; } return t - 1; });
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          advanceTimer();
+          return 0;
+        }
+        return t - 1;
+      });
     }, 1000);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [currentIndex, loading, timerSeconds, currentQuestion]);

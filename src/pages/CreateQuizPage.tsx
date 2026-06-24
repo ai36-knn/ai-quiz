@@ -16,7 +16,6 @@ export default function CreateQuizPage() {
   const [description, setDescription] = useState('');
   const [inputType, setInputType] = useState<InputType>('topic');
   const [content, setContent] = useState('');
-  const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [pdfName, setPdfName] = useState('');
   const [questionCount, setQuestionCount] = useState(10);
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
@@ -42,7 +41,6 @@ export default function CreateQuizPage() {
       setError('PDF 파일은 10MB 이하만 가능합니다.');
       return;
     }
-    setPdfFile(file);
     setPdfName(file.name);
     setError('');
     setExtracting(true);
@@ -50,8 +48,7 @@ export default function CreateQuizPage() {
       const text = await extractTextFromPdf(file);
       if (!text || text.length < 50) {
         setError('PDF에서 텍스트를 추출할 수 없습니다. 이미지 형식 PDF는 지원되지 않습니다.');
-        setPdfFile(null);
-        setPdfName('');
+      setPdfName('');
         return;
       }
       setContent(text);
@@ -177,7 +174,7 @@ export default function CreateQuizPage() {
           <label className="block text-sm font-medium text-gray-700 mb-2">입력 방식</label>
           <div className="flex gap-2">
             {([['topic', '하우지에 주제 입력', '💬'], ['text', '텍스트 붙여넣기', '📝'], ['pdf', 'PDF 업로드', '📄']] as [InputType, string, string][]).map(([t, l, icon]) => (
-              <button key={t} type="button" onClick={() => { setInputType(t); setContent(''); setPdfFile(null); setPdfName(''); setError(''); }}
+              <button key={t} type="button" onClick={() => { setInputType(t); setContent(''); setPdfName(''); setError(''); }}
                 className={`flex-1 py-2.5 rounded-xl text-sm font-medium flex flex-col items-center gap-1 transition-colors ${inputType === t ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                 <span>{icon}</span>
                 <span>{l}</span>

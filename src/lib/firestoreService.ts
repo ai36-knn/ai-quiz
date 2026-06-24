@@ -14,7 +14,7 @@
   writeBatch,
 } from 'firebase/firestore';
 import { db } from './firebase';
-import type { QuizSet, Question, Submission, LeaderboardEntry, QuizResult } from '../types';
+import type { QuizSet, Question, LeaderboardEntry, QuizResult } from '../types';
 
 function generateCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
